@@ -1,0 +1,14 @@
+パターン2のテストが意味すること
+✓ should correctly trace up the hierarchy for node 2_sec (パターン2の課) がパスしたということは、以下の内容がすべて正しく検証されたことを意味します。
+
+sec（課）：result.secに、2_secノードの情報が正しく格納されている。
+
+div（事業部）：traceUpHierarchyが親をたどって2_divに到達し、result.divにその情報が正しく格納されている。
+
+ctr（事業本部）：traceUpHierarchyがさらに親をたどって2_ctrに到達し、result.ctrにその情報が正しく格納されている。
+
+dep（部）：2_secの階層には「部」がないため、result.depがundefinedのままであることが確認されている。
+
+このテストは、traceUpHierarchyが2_secから開始して、階層を正しく遡り、必要な情報のみを正確に取得し、存在しない階層のプロパティには何も書き込まないことを証明しています。
+
+☆whileループは traceUpHierarchy が辿ったパスを後からなぞりながら、switch文と expect を使って、各階層が正しく処理されたことを一つずつ証明している
